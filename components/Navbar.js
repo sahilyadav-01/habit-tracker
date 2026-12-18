@@ -4,113 +4,181 @@ import { useState, useEffect } from 'react'
 export default function Navbar() {
   const router = useRouter()
   const [user, setUser] = useState(null)
+  const [dark, setDark] = useState(false)
+  const [menuOpen, setMenuOpen] = useState(false)
 
   useEffect(() => {
     const updateUser = () => {
       const name = localStorage.getItem('name') || 'User'
       const profileImage = localStorage.getItem('profileImage')
       const phone = localStorage.getItem('phone') || ''
-      
+
       setUser({
         name: name.charAt(0).toUpperCase() + name.slice(1),
         profileImage,
-        phone
+        phone,
       })
     }
     updateUser()
-    // Listen for storage changes (profile edit)
+    setDark(document.documentElement.classList.contains('dark'))
     window.addEventListener('storage', updateUser)
     return () => window.removeEventListener('storage', updateUser)
   }, [])
 
-  const handleProfileClick = () => {
-    router.push('/profile')
+  const toggleDarkMode = () => {
+    const nextDark = !dark
+    setDark(nextDark)
+    if (nextDark) {
+      document.documentElement.classList.add('dark')
+      localStorage.setItem('theme', 'dark')
+    } else {
+      document.documentElement.classList.remove('dark')
+      localStorage.setItem('theme', 'light')
+    }
   }
 
   const handleLogout = () => {
+    const theme = localStorage.getItem('theme')
     localStorage.clear()
+    if (theme) localStorage.setItem('theme', theme)
     router.push('/')
   }
 
   const getPageTitle = () => {
     if (router.pathname === '/dashboard') return 'Personal'
     if (router.pathname === '/family') return 'Family'
+    if (router.pathname === '/profile') return 'Profile'
     return 'Dashboard'
   }
 
+  const navButtonClass = (active, activeColor) =>
+    `px-4 py-2.5 rounded-xl font-semibold transition-all duration-200 text-xs sm:text-sm flex items-center justify-center gap-1.5 active:scale-95 whitespace-nowrap ${
+      active
+        ? `${activeColor} text-white shadow-md ring-2 ring-offset-1 ring-white/40`
+        : 'bg-gray-100 hover:bg-gray-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-gray-700 dark:text-gray-200'
+    }`
+
   return (
-    <nav className="bg-white/90 backdrop-blur-sm shadow-lg border-b border-gray-200/50 sticky top-0 z-50">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-4">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-4 flex-1">
-            {/* Profile Avatar */}
-            <div 
-              onClick={handleProfileClick}
-              className="w-12 h-12 sm:w-14 sm:h-14 bg-gradient-to-br from-slate-200 to-gray-100 hover:from-slate-100 hover:to-white rounded-2xl cursor-pointer shadow-md hover:shadow-lg hover:scale-105 transition-all duration-300 flex items-center justify-center p-1 relative group border border-gray-200/50 hover:border-gray-300 flex-shrink-0"
+    <nav className="bg-white/90 dark:bg-slate-900/90 backdrop-blur-md shadow-md border-b border-gray-200/60 dark:border-slate-800 sticky top-0 z-50 transition-colors">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3">
+        <div className="flex items-center justify-between gap-4">
+          {/* Left: Avatar + Title */}
+          <div className="flex items-center gap-3 min-w-0">
+            <button
+              onClick={() => router.push('/profile')}
+              className="w-11 h-11 sm:w-12 sm:h-12 bg-gradient-to-br from-emerald-500 to-teal-600 rounded-2xl cursor-pointer shadow-md hover:shadow-lg hover:scale-105 transition-all duration-200 flex items-center justify-center p-0.5 flex-shrink-0 overflow-hidden"
+              title="View Profile"
             >
               {user?.profileImage ? (
-                <img 
-                  src={user.profileImage} 
-                  alt="Profile" 
-                  className="w-full h-full object-cover rounded-xl ring-1 ring-white/30 shadow-sm" 
+                <img
+                  src={user.profileImage}
+                  alt="Profile"
+                  className="w-full h-full object-cover rounded-xl"
                 />
               ) : (
-                <span className="text-xl sm:text-2xl font-bold text-gray-800 group-hover:scale-110 transition-transform duration-200 leading-none">
+                <span className="text-lg sm:text-xl font-bold text-white leading-none">
                   {user?.name?.charAt(0) || 'U'}
                 </span>
               )}
-            </div>
+            </button>
 
-            {/* Title Section */}
-            <div className="space-y-1 min-w-0 flex-1">
-              <div className="truncate">
-                <h1 className="text-xl sm:text-2xl font-bold text-gray-900 truncate">
-                  {user?.name || 'User'}'s Habits
-                </h1>
-              </div>
-              <p className="text-xs sm:text-sm text-gray-400 font-mono tracking-wide">{getPageTitle()} Dashboard</p>
-              {user?.phone && (
-                <p className="text-xs text-gray-500 bg-gray-100 px-2 py-1 rounded-full inline-flex items-center gap-1 hidden sm:inline-flex">
-                  📱 {user.phone}
-                </p>
-              )}
+            <div className="min-w-0">
+              <h1 className="text-lg sm:text-xl font-bold text-gray-900 dark:text-white truncate">
+                {user?.name || 'User'}&apos;s Habits
+              </h1>
+              <p className="text-xs text-gray-500 dark:text-gray-400 font-medium">
+                {getPageTitle()} Dashboard
+              </p>
             </div>
           </div>
 
-          {/* Action Buttons */}
-          <div className="flex flex-wrap items-center gap-2 sm:gap-3 justify-center flex-1">
-            {router.pathname !== '/dashboard' && (
-              <button
-                onClick={() => router.push('/dashboard')}
-                className="px-4 py-3 sm:px-6 sm:py-4 bg-blue-500 hover:bg-blue-600 text-white font-semibold rounded-lg sm:rounded-xl shadow-md hover:shadow-lg transition-all duration-300 text-xs sm:text-sm flex items-center gap-2 active:scale-95 whitespace-nowrap flex-1 min-w-[80px] max-sm:justify-center"
-              >
-                📱 Personal
-              </button>
-            )}
-            {router.pathname !== '/family' && (
-              <button
-                onClick={() => router.push('/family')}
-                className="px-4 py-3 sm:px-6 sm:py-4 bg-pink-500 hover:bg-pink-600 text-white font-semibold rounded-lg sm:rounded-xl shadow-md hover:shadow-lg transition-all duration-300 text-xs sm:text-sm flex items-center gap-2 active:scale-95 whitespace-nowrap flex-1 min-w-[80px] max-sm:justify-center"
-              >
-                👨‍👩‍👧 Family
-              </button>
-            )}
+          {/* Desktop Actions */}
+          <div className="hidden md:flex items-center gap-2.5">
             <button
-              onClick={handleProfileClick}
-              className="px-4 py-3 sm:px-6 sm:py-4 bg-amber-500 hover:bg-amber-600 text-gray-900 font-semibold rounded-lg sm:rounded-xl shadow-md hover:shadow-lg transition-all duration-300 text-xs sm:text-sm active:scale-95 whitespace-nowrap flex-1 min-w-[80px] max-sm:justify-center"
+              onClick={() => router.push('/dashboard')}
+              className={navButtonClass(router.pathname === '/dashboard', 'bg-emerald-600 hover:bg-emerald-700')}
+            >
+              <span>🌿</span> Personal
+            </button>
+            <button
+              onClick={() => router.push('/family')}
+              className={navButtonClass(router.pathname === '/family', 'bg-pink-600 hover:bg-pink-700')}
+            >
+              <span>👨‍👩‍👧‍👦</span> Family
+            </button>
+            <button
+              onClick={() => router.push('/profile')}
+              className={navButtonClass(router.pathname === '/profile', 'bg-indigo-600 hover:bg-indigo-700')}
+            >
+              <span>👤</span> Profile
+            </button>
+
+            <button
+              onClick={toggleDarkMode}
+              className="p-2.5 rounded-xl bg-gray-100 hover:bg-gray-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-gray-700 dark:text-amber-300 transition-colors"
+              aria-label="Toggle dark mode"
+              title={dark ? 'Switch to light mode' : 'Switch to dark mode'}
+            >
+              {dark ? '☀️' : '🌙'}
+            </button>
+
+            <button
+              onClick={handleLogout}
+              className="px-4 py-2.5 bg-gray-700 hover:bg-gray-800 dark:bg-slate-700 dark:hover:bg-slate-600 text-white font-semibold rounded-xl shadow-sm transition-all text-xs sm:text-sm flex items-center gap-1.5 active:scale-95"
+            >
+              <span>🚪</span> Logout
+            </button>
+          </div>
+
+          {/* Mobile Controls */}
+          <div className="flex md:hidden items-center gap-2">
+            <button
+              onClick={toggleDarkMode}
+              className="p-2.5 rounded-xl bg-gray-100 dark:bg-slate-800 text-gray-700 dark:text-amber-300"
+              aria-label="Toggle dark mode"
+            >
+              {dark ? '☀️' : '🌙'}
+            </button>
+            <button
+              onClick={() => setMenuOpen(!menuOpen)}
+              className="p-2.5 rounded-xl bg-gray-100 dark:bg-slate-800 text-gray-800 dark:text-gray-200 font-bold text-sm"
+              aria-label="Toggle navigation menu"
+            >
+              {menuOpen ? '✕' : '☰'}
+            </button>
+          </div>
+        </div>
+
+        {/* Mobile Dropdown Menu */}
+        {menuOpen && (
+          <div className="md:hidden mt-3 pt-3 border-t border-gray-200 dark:border-slate-800 grid grid-cols-2 gap-2">
+            <button
+              onClick={() => { setMenuOpen(false); router.push('/dashboard') }}
+              className={navButtonClass(router.pathname === '/dashboard', 'bg-emerald-600')}
+            >
+              🌿 Personal
+            </button>
+            <button
+              onClick={() => { setMenuOpen(false); router.push('/family') }}
+              className={navButtonClass(router.pathname === '/family', 'bg-pink-600')}
+            >
+              👨‍👩‍👧‍👦 Family
+            </button>
+            <button
+              onClick={() => { setMenuOpen(false); router.push('/profile') }}
+              className={navButtonClass(router.pathname === '/profile', 'bg-indigo-600')}
             >
               👤 Profile
             </button>
             <button
               onClick={handleLogout}
-              className="px-4 py-3 sm:px-6 sm:py-4 bg-gray-600 hover:bg-gray-700 text-white font-semibold rounded-lg sm:rounded-xl shadow-md hover:shadow-lg transition-all duration-300 text-xs sm:text-sm flex items-center gap-1 active:scale-95 whitespace-nowrap flex-1 min-w-[80px] max-sm:justify-center"
+              className="px-4 py-2.5 bg-gray-700 text-white font-semibold rounded-xl text-xs flex items-center justify-center gap-1.5"
             >
               🚪 Logout
             </button>
           </div>
-        </div>
+        )}
       </div>
     </nav>
   )
 }
-
