@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import { useEffect } from 'react'
 
 export default function Error({ statusCode }) {
@@ -14,9 +15,9 @@ export default function Error({ statusCode }) {
         </h1>
         <p className="text-xl text-gray-300 mb-8 font-medium">
           Sorry about that! Try refreshing or 
-          <a href="/" className="text-yellow-400 hover:text-yellow-300 font-bold ml-1 premium-shimmer">
+          <Link href="/" className="text-yellow-400 hover:text-yellow-300 font-bold ml-1 premium-shimmer">
             go home
-          </a>
+          </Link>
         </p>
         <button 
           onClick={() => window.location.reload()}

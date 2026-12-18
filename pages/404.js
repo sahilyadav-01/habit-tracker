@@ -14,7 +14,7 @@ export default function Custom404() {
           Page Not Found
         </h1>
         <p className="text-xl text-gray-300 mb-8 font-medium">
-          This premium page doesn't exist. 
+          This premium page doesn&apos;t exist. 
           <Link href="/" className="text-yellow-400 hover:text-yellow-300 font-bold ml-1 premium-shimmer">
             Go to Pro Dashboard
           </Link>
