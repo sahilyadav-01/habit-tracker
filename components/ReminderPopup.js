@@ -1,115 +1,97 @@
 import { useState, useEffect } from 'react'
 
-export default function ReminderPopup({ habits, onDismiss, theme = 'personal' }) {
+export default function ReminderPopup({ habits = [], onDismiss, theme = 'personal' }) {
   const [show, setShow] = useState(false)
   const [currentReminder, setCurrentReminder] = useState(null)
+  const [snoozedIds, setSnoozedIds] = useState(new Set())
 
-  // Theme colors
   const themes = {
     personal: {
-      bg: 'bg-gradient-to-r from-emerald-500/20 to-teal-500/20',
-      border: 'border-emerald-300/50',
-      shadow: 'shadow-emerald-500/25',
-      button: 'bg-gradient-to-r from-emerald-500 to-teal-600',
-      buttonHover: 'from-emerald-600 to-teal-700',
-      icon: '🌿'
+      bg: 'bg-white/95 dark:bg-slate-800/95',
+      border: 'border-emerald-300 dark:border-emerald-700',
+      shadow: 'shadow-emerald-500/20',
+      button: 'bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700',
     },
     family: {
-      bg: 'bg-gradient-to-r from-rose-500/20 to-pink-500/20',
-      border: 'border-rose-300/50',
-      shadow: 'shadow-rose-500/25',
-      button: 'bg-gradient-to-r from-rose-500 to-pink-600',
-      buttonHover: 'from-rose-600 to-pink-700',
-      icon: '💕'
-    }
+      bg: 'bg-white/95 dark:bg-slate-800/95',
+      border: 'border-rose-300 dark:border-rose-700',
+      shadow: 'shadow-rose-500/20',
+      button: 'bg-gradient-to-r from-rose-500 to-pink-600 hover:from-rose-600 hover:to-pink-700',
+    },
   }
 
   const currentTheme = themes[theme] || themes.personal
 
   useEffect(() => {
     const interval = setInterval(() => {
-      // Better logic: low consistency or zero streak
-      const overdue = habits.filter(h => (h.streak === 0 || h.consistency < 30) && Math.random() > 0.8)
-      if (overdue.length > 0) {
-        const randomHabit = overdue[Math.floor(Math.random() * overdue.length)]
+      const pending = habits.filter(
+        (h) => !h.completedToday && !snoozedIds.has(h._id) && (h.streak === 0 || h.consistency < 50)
+      )
+      if (pending.length > 0 && !show) {
+        const randomHabit = pending[Math.floor(Math.random() * pending.length)]
         setCurrentReminder(randomHabit)
         setShow(true)
       }
-    }, 8000) // 8s for smoother demo
+    }, 20000)
 
     return () => clearInterval(interval)
-  }, [habits])
+  }, [habits, snoozedIds, show])
 
-  if (!show) return null
+  if (!show || !currentReminder) return null
+
+  const handleSnooze = () => {
+    setSnoozedIds((prev) => new Set(prev).add(currentReminder._id))
+    setShow(false)
+  }
 
   return (
-    <div className={`fixed top-6 right-6 backdrop-blur-xl ${currentTheme.bg} border-2 ${currentTheme.border} text-gray-900 p-6 md:p-8 rounded-3xl shadow-2xl ${currentTheme.shadow} max-w-sm w-80 z-50 animate-slideInRight [&.animate-slideInRight]:${`animate-pulse`} max-md:scale-95 transition-all duration-500`}>
-      <div className="flex flex-col gap-4">
-        {/* Header */}
+    <div
+      className={`fixed top-20 right-5 backdrop-blur-xl ${currentTheme.bg} border-2 ${currentTheme.border} text-gray-900 dark:text-white p-5 rounded-3xl shadow-2xl ${currentTheme.shadow} max-w-sm w-80 z-40 transition-all duration-300`}
+    >
+      <div className="flex flex-col gap-3.5">
         <div className="flex items-center gap-3">
-          <div className="text-4xl p-2 rounded-2xl bg-white/20 backdrop-blur-sm">🔔</div>
+          <div className="text-3xl p-2 rounded-2xl bg-emerald-100/70 dark:bg-slate-700">🔔</div>
           <div>
-            <h3 className="font-black text-xl md:text-2xl bg-gradient-to-r bg-clip-text text-transparent from-gray-900 to-gray-700 mb-1">
-              Habit Time!
-            </h3>
-            <p className="text-sm opacity-80">Don't break your streak</p>
+            <h3 className="font-black text-lg text-gray-900 dark:text-white">Habit Reminder</h3>
+            <p className="text-xs text-gray-500 dark:text-gray-400">Keep your momentum going!</p>
           </div>
         </div>
 
-        {/* Habit Info */}
-        <div className="p-4 bg-white/30 rounded-2xl backdrop-blur-sm border border-white/50">
-          <div className="flex items-center gap-3 mb-2">
-            <span className="text-2xl">{currentReminder?.emoji || '💪'}</span>
-            <h4 className="font-bold text-lg md:text-xl flex-1">{currentReminder?.name || 'Your habit'}</h4>
-          </div>
-          <div className="text-sm opacity-90">
-            Current streak: <span className="font-bold text-lg">{currentReminder?.streak || 0} 🔥</span>
+        <div className="p-3.5 bg-gray-50 dark:bg-slate-900/60 rounded-2xl border border-gray-200/70 dark:border-slate-700">
+          <h4 className="font-bold text-base text-gray-800 dark:text-gray-100 mb-1">
+            {currentReminder.name}
+          </h4>
+          <div className="text-xs text-gray-600 dark:text-gray-400">
+            Current streak: <span className="font-bold text-sm">{currentReminder.streak || 0} 🔥</span>
           </div>
         </div>
 
-        {/* Actions */}
-        <div className="flex gap-3 pt-2">
-          <button 
+        <div className="flex gap-2.5">
+          <button
             onClick={() => {
-              onDismiss(currentReminder?._id)
+              onDismiss(currentReminder._id)
               setShow(false)
             }}
-            className={`flex-1 ${currentTheme.button} hover:${currentTheme.buttonHover} text-white font-bold py-3 px-6 rounded-2xl shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 text-sm md:text-base border border-white/30`}
+            className={`flex-1 ${currentTheme.button} text-white font-bold py-2.5 px-4 rounded-xl shadow-md transition-all text-sm`}
           >
             ✅ Mark Done
           </button>
-          <button 
-            onClick={() => setShow(false)}
-            className="p-3 rounded-2xl hover:bg-white/30 transition-all duration-300 text-gray-800 hover:text-gray-900 font-medium"
+          <button
+            onClick={handleSnooze}
+            className="px-3.5 py-2.5 rounded-xl bg-gray-100 hover:bg-gray-200 dark:bg-slate-700 dark:hover:bg-slate-600 text-gray-700 dark:text-gray-200 font-medium text-sm transition-colors"
           >
-            ⏭️ Later
+            Later
           </button>
         </div>
 
-        {/* Close X */}
-        <button 
-          onClick={() => setShow(false)}
-          className="absolute top-3 right-3 text-gray-500 hover:text-gray-800 text-xl hover:scale-110 transition-all"
+        <button
+          onClick={handleSnooze}
+          className="absolute top-3 right-3 text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 text-lg leading-none"
+          aria-label="Close reminder"
         >
           ×
         </button>
       </div>
-
-      <style jsx>{`
-        @keyframes slideInRight {
-          from {
-            transform: translateX(100%) scale(0.9);
-            opacity: 0;
-          }
-          to {
-            transform: translateX(0) scale(1);
-            opacity: 1;
-          }
-        }
-        .animate-slideInRight {
-          animation: slideInRight 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-        }
-      `}</style>
     </div>
   )
 }
