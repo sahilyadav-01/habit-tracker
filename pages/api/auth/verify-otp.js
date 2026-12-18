@@ -1,13 +1,9 @@
-import jwt from 'jsonwebtoken'
 import bcrypt from 'bcryptjs'
-import { z } from 'zod'
-
-const verifyOtpSchema = z.object({
-  email: z.string().email(),
-  otp: z.string().length(6),
-})
-
-
+import dbConnect from '../../../lib/mongoose'
+import User from '../../../lib/models/User'
+import { signToken } from '../../../lib/auth'
+import { verifyOtpSchema } from '../../../lib/validation'
+import { getStore } from '../../../lib/store'
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
@@ -17,20 +13,49 @@ export default async function handler(req, res) {
   try {
     const validation = verifyOtpSchema.safeParse(req.body)
     if (!validation.success) {
-      return res.status(400).json({ message: 'Invalid email or OTP format' })
+      return res.status(400).json({ message: 'Invalid email or 6-digit OTP format' })
     }
 
-    const { email, otp } = req.body
+    const normalizedEmail = validation.data.email.toLowerCase()
+    const { otp } = validation.data
 
-    // Mock user check
-    if (!mockUsers.has(email)) {
-      return res.status(400).json({ message: 'No OTP found. Send OTP first.' })
+    const conn = await dbConnect()
+    if (conn) {
+      const user = await User.findOne({ email: normalizedEmail })
+      if (!user || !user.otp || !user.otpExpiresAt) {
+        return res.status(400).json({ message: 'No OTP found. Request a new one.' })
+      }
+      if (user.otpExpiresAt < new Date()) {
+        user.otp = undefined
+        user.otpExpiresAt = undefined
+        await user.save()
+        return res.status(400).json({ message: 'OTP expired. Request a new one.' })
+      }
+      const isValidOtp = await bcrypt.compare(otp, user.otp)
+      if (!isValidOtp) {
+        return res.status(400).json({ message: 'Invalid OTP' })
+      }
+      user.otp = undefined
+      user.otpExpiresAt = undefined
+      await user.save()
+
+      const token = signToken({ userId: user._id.toString(), email: normalizedEmail })
+      return res.status(200).json({
+        token,
+        user: { id: user._id.toString(), email: normalizedEmail },
+      })
     }
 
-    const userData = mockUsers.get(email)
-    if (!userData.otpExpiresAt || userData.otpExpiresAt < new Date()) {
-      mockUsers.delete(email)
-      return res.status(400).json({ message: 'OTP expired. Request new one.' })
+    // In-memory fallback
+    const { users } = getStore()
+    const userData = users.get(normalizedEmail)
+    if (!userData || !userData.otp || !userData.otpExpiresAt) {
+      return res.status(400).json({ message: 'No OTP found. Request a new one.' })
+    }
+    if (userData.otpExpiresAt < new Date()) {
+      userData.otp = undefined
+      userData.otpExpiresAt = undefined
+      return res.status(400).json({ message: 'OTP expired. Request a new one.' })
     }
 
     const isValidOtp = await bcrypt.compare(otp, userData.otp)
@@ -38,19 +63,16 @@ export default async function handler(req, res) {
       return res.status(400).json({ message: 'Invalid OTP' })
     }
 
-    // Issue JWT
-    const token = jwt.sign({ userId: `demo_${Date.now()}`, email }, 'demo-secret', { expiresIn: '7d' })
+    userData.otp = undefined
+    userData.otpExpiresAt = undefined
 
-    // Clear OTP
-    mockUsers.delete(email)
-
-    console.log(`✅ OTP verified for ${email}! Token issued.`)
-
-    res.status(200).json({ token })
-
+    const token = signToken({ userId: userData._id, email: normalizedEmail, name: userData.name || '' })
+    return res.status(200).json({
+      token,
+      user: { id: userData._id, email: normalizedEmail, name: userData.name || '' },
+    })
   } catch (error) {
     console.error('Verify OTP error:', error)
-    res.status(500).json({ message: 'Internal server error' })
+    return res.status(500).json({ message: 'Internal server error' })
   }
 }
-
