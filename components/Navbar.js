@@ -7,6 +7,7 @@ export default function Navbar() {
   const [user, setUser] = useState(null)
   const [dark, setDark] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
+  const [installPrompt, setInstallPrompt] = useState(null)
 
   useEffect(() => {
     const updateUser = () => {
@@ -23,8 +24,25 @@ export default function Navbar() {
     updateUser()
     setDark(document.documentElement.classList.contains('dark'))
     window.addEventListener('storage', updateUser)
-    return () => window.removeEventListener('storage', updateUser)
+
+    const onBeforeInstallPrompt = (e) => {
+      e.preventDefault()
+      setInstallPrompt(e)
+    }
+    window.addEventListener('beforeinstallprompt', onBeforeInstallPrompt)
+
+    return () => {
+      window.removeEventListener('storage', updateUser)
+      window.removeEventListener('beforeinstallprompt', onBeforeInstallPrompt)
+    }
   }, [])
+
+  const handleInstallApp = async () => {
+    if (!installPrompt) return
+    installPrompt.prompt()
+    await installPrompt.userChoice
+    setInstallPrompt(null)
+  }
 
   const toggleDarkMode = () => {
     const nextDark = !dark
@@ -58,7 +76,8 @@ export default function Navbar() {
     }`
 
   return (
-    <nav className="bg-white/90 dark:bg-slate-900/90 backdrop-blur-md shadow-md border-b border-gray-200/60 dark:border-slate-800 sticky top-0 z-50 transition-colors">
+    <>
+    <nav className="safe-top bg-white/90 dark:bg-slate-900/90 backdrop-blur-md shadow-md border-b border-gray-200/60 dark:border-slate-800 sticky top-0 z-50 transition-colors">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3">
         <div className="flex items-center justify-between gap-4">
           {/* Left: Avatar + Title */}
@@ -112,6 +131,15 @@ export default function Navbar() {
               <span>👤</span> Profile
             </button>
 
+            {installPrompt && (
+              <button
+                onClick={handleInstallApp}
+                className="px-3.5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-xl shadow-sm transition-all text-xs sm:text-sm flex items-center gap-1.5 active:scale-95"
+              >
+                <span>📲</span> Install App
+              </button>
+            )}
+
             <button
               onClick={toggleDarkMode}
               className="p-2.5 rounded-xl bg-gray-100 hover:bg-gray-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-gray-700 dark:text-amber-300 transition-colors"
@@ -131,6 +159,15 @@ export default function Navbar() {
 
           {/* Mobile Controls */}
           <div className="flex md:hidden items-center gap-2">
+            {installPrompt && (
+              <button
+                onClick={handleInstallApp}
+                className="px-2.5 py-2 rounded-xl bg-indigo-600 text-white text-xs font-semibold"
+                aria-label="Install app"
+              >
+                📲 Install
+              </button>
+            )}
             <button
               onClick={toggleDarkMode}
               className="p-2.5 rounded-xl bg-gray-100 dark:bg-slate-800 text-gray-700 dark:text-amber-300"
@@ -179,5 +216,45 @@ export default function Navbar() {
         )}
       </div>
     </nav>
+
+    {/* Mobile Native-Style Bottom Tab Bar */}
+    <div className="md:hidden fixed bottom-0 inset-x-0 z-50 safe-bottom bg-white/95 dark:bg-slate-900/95 backdrop-blur-lg border-t border-gray-200/80 dark:border-slate-800 shadow-[0_-4px_20px_rgba(0,0,0,0.08)]">
+      <div className="grid grid-cols-3 h-16">
+        <button
+          onClick={() => router.push('/dashboard')}
+          className={`flex flex-col items-center justify-center gap-0.5 text-xs font-semibold transition-colors ${
+            router.pathname === '/dashboard'
+              ? 'text-emerald-600 dark:text-emerald-400'
+              : 'text-gray-500 dark:text-gray-400'
+          }`}
+        >
+          <span className="text-lg leading-none">🌿</span>
+          <span>Personal</span>
+        </button>
+        <button
+          onClick={() => router.push('/family')}
+          className={`flex flex-col items-center justify-center gap-0.5 text-xs font-semibold transition-colors ${
+            router.pathname === '/family'
+              ? 'text-pink-600 dark:text-pink-400'
+              : 'text-gray-500 dark:text-gray-400'
+          }`}
+        >
+          <span className="text-lg leading-none">👨‍👩‍👧‍👦</span>
+          <span>Family</span>
+        </button>
+        <button
+          onClick={() => router.push('/profile')}
+          className={`flex flex-col items-center justify-center gap-0.5 text-xs font-semibold transition-colors ${
+            router.pathname === '/profile'
+              ? 'text-indigo-600 dark:text-indigo-400'
+              : 'text-gray-500 dark:text-gray-400'
+          }`}
+        >
+          <span className="text-lg leading-none">👤</span>
+          <span>Profile</span>
+        </button>
+      </div>
+    </div>
+    </>
   )
 }
