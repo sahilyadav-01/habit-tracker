@@ -5,6 +5,10 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "build:mobile": "node scripts/build-mobile.js",
+    "cap:sync": "node scripts/build-mobile.js --sync",
+    "cap:android": "npx cap open android",
+    "cap:ios": "npx cap open ios",
     "start": "next start",
     "lint": "next lint"
   },
