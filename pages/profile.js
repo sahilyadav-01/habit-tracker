@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useRouter } from 'next/router'
 import Navbar from '../components/Navbar'
-import { getHabits } from '../lib/api'
+import { getHabits, clearSessionStorage } from '../lib/api'
 import { useToast } from '../components/ToastContext'
 
 function computeAge(dobStr) {
@@ -98,9 +98,7 @@ export default function Profile() {
   }, [router])
 
   const handleLogout = () => {
-    const theme = localStorage.getItem('theme')
-    localStorage.clear()
-    if (theme) localStorage.setItem('theme', theme)
+    clearSessionStorage()
     router.push('/')
   }
 

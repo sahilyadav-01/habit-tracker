@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/router'
-import { demoLogin } from '../lib/api'
+import { demoLogin, loginUser, registerUser, sendOtp, verifyOtp } from '../lib/api'
 
 export default function Home() {
   const router = useRouter()
@@ -66,22 +66,12 @@ export default function Home() {
     setMessage('')
 
     try {
-      const res = await fetch('/api/auth/send-otp', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email }),
-      })
-      const data = await res.json()
-
-      if (!res.ok) {
-        setError(data.message || 'Failed to send OTP')
-      } else {
-        setMessage(data.message)
-        setOtpStep('otp')
-        setOtpTimer(300)
-      }
-    } catch {
-      setError('Network error')
+      const data = await sendOtp(email)
+      setMessage(data.message)
+      setOtpStep('otp')
+      setOtpTimer(300)
+    } catch (err) {
+      setError(err.message || 'Failed to send OTP')
     } finally {
       setLoading(false)
     }
@@ -93,20 +83,10 @@ export default function Home() {
     setError('')
 
     try {
-      const res = await fetch('/api/auth/verify-otp', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, otp }),
-      })
-      const data = await res.json()
-
-      if (!res.ok) {
-        setError(data.message || 'Verification failed')
-      } else {
-        completeSession(data.token, email.split('@')[0], 'otp')
-      }
-    } catch {
-      setError('Network error')
+      const data = await verifyOtp(email, otp)
+      completeSession(data.token, email.split('@')[0], 'otp')
+    } catch (err) {
+      setError(err.message || 'Verification failed')
     } finally {
       setLoading(false)
     }
@@ -134,24 +114,13 @@ export default function Home() {
       return
     }
 
-    const endpoint = isLogin ? '/api/auth/login' : '/api/auth/register'
-    const body = isLogin ? { email, password } : { email, password, name }
-
     try {
-      const res = await fetch(endpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(body),
-      })
-      const data = await res.json()
-
-      if (!res.ok) {
-        setError(data.message || 'Authentication failed')
-      } else {
-        completeSession(data.token, name.trim() || data.user?.name || email.split('@')[0], 'email')
-      }
-    } catch {
-      setError('Network error')
+      const data = isLogin
+        ? await loginUser({ email, password })
+        : await registerUser({ email, password, name })
+      completeSession(data.token, name.trim() || data.user?.name || email.split('@')[0], 'email')
+    } catch (err) {
+      setError(err.message || 'Authentication failed')
     } finally {
       setLoading(false)
     }

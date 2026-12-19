@@ -1,5 +1,6 @@
 import { useRouter } from 'next/router'
 import { useState, useEffect } from 'react'
+import { clearSessionStorage } from '../lib/api'
 
 export default function Navbar() {
   const router = useRouter()
@@ -38,9 +39,7 @@ export default function Navbar() {
   }
 
   const handleLogout = () => {
-    const theme = localStorage.getItem('theme')
-    localStorage.clear()
-    if (theme) localStorage.setItem('theme', theme)
+    clearSessionStorage()
     router.push('/')
   }
 
