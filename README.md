@@ -1,191 +1,108 @@
-# 🚀 Family Habit Tracker - Professional Mobile App
+# Habit Tracker Pro — Personal & Family Mobile App
 
-**By Sahil Yadav** 👋  
+**By Sahil Yadav**  
 [![GitHub](https://img.shields.io/badge/GitHub-SahilYadav--01-181717?logo=github)](https://github.com/Sahilyadav-01)
-
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Capacitor](https://img.shields.io/badge/Capacitor-6-119EFF.svg)](https://capacitorjs.com/)
 [![Next.js](https://img.shields.io/badge/Next.js-14-black.svg)](https://nextjs.org/)
 [![TailwindCSS](https://img.shields.io/badge/TailwindCSS-3.4-blue.svg)](https://tailwindcss.com/)
 
-## ✨ **Live Demo Screenshots**
+Habit Tracker Pro is an **Android, iOS, and installable PWA mobile app** packaged with **Capacitor** and backed by an offline-first local storage engine (with optional MongoDB/API server sync).
 
-| Login Screen | Create Account |
-|--------------|----------------|
-| ![Login](web%20data/login.png) | ![Register](web%20data/create%20account.png) |
+---
 
-| Profile Edit | Dashboard Navbar |
-|--------------|------------------|
-| ![Profile](web%20data/profile.png) | ![Navbar](web%20data/navbar.png) |
+## Features
 
-## 🎯 **Features**
+- **Native Mobile App Shell (Android & iOS)**: Packaged via Capacitor (`android/` and `ios/`), safe-area inset support, standalone display, splash screen config, and mobile bottom tab navigation (`Personal`, `Family`, `Profile`).
+- **Offline-First Storage + Optional Backend**: Works standalone on-device using `lib/localEngine.js` (`localStorage` persistence with seeded habits, streaks, and 7-day history), or connects to a backend API via `NEXT_PUBLIC_API_URL` / MongoDB.
+- **Auth & Demo Mode**: Instant Demo Mode, Email/Password sign-in & registration, and 6-digit Email OTP flow.
+- **Personal & Family Dashboards**: Daily streak tracking, consistency percentages, 7-day completion dots, category filtering, search, sorting, smart habit suggestions, and reminder popups.
+- **Profile Management**: Editable profile details (name, DOB with auto-calculated age, height, weight, profile photo upload) and dark/light theme toggle.
+- **Installable PWA**: Includes `public/manifest.json`, app icons (`public/icons/`), service worker (`public/sw.js`), and one-tap install button when supported.
 
-### **Mobile-First Auth**
-- Phone/OTP login
-- Email/Password register
-- Persistent localStorage
-- Reset password modal
+---
 
-### **Personal & Family Dashboards**
-```
-👤 Personal Habits     👨‍👩‍👧‍👦 Family Habits
-📊 Streak tracking     👥 Multi-member progress
-📈 Consistency %       📱 Fully responsive
-🔥 Optimistic updates  🎨 Gradient UI
-```
+## Run & Build the Mobile App
 
-### **Profile Management**
-```
-👤 Full editable profile
-📸 Image upload/preview
-📋 Name/DOB/Age/Height/Weight
-📞 Phone/Email
-💾 Auto-save localStorage
-```
-
-### **Navbar Integration**
-```
-👤 Clickable profile logo
-📱 User name display  
-🏠 Personal ↔ Family switch
-🔐 Logout
-```
-
-### **Advanced UI/UX**
-```
-⚡ Loading skeletons
-🎭 Animations/transitions
-📱 Touch-friendly mobile
-🎨 TailwindCSS gradients
-✅ Error toasts
-```
-
-## 🚀 **Quick Start**
-
+### 1. Install Dependencies
 ```bash
-# Clone & Install
-git clone [your-repo]
-cd habit-tracker
 npm install
+```
 
-# MongoDB Setup (Required for full features)
-# 1. Install MongoDB locally or use MongoDB Atlas
-# 2. Create .env.local:
-#    MONGODB_URI=mongodb://localhost:27017/habittracker
-#       OR your Atlas connection string
+### 2. Build Static App Bundle & Sync to Android / iOS
+```bash
+npm run cap:sync
+```
+This exports the static mobile bundle to `out/` and copies it into `android/` and `ios/`.
 
-# Development
+### 3. Open in Android Studio / Xcode
+```bash
+# Open Android project in Android Studio (build APK / run on emulator or phone)
+npm run cap:android
+
+# Open iOS project in Xcode (macOS)
+npm run cap:ios
+```
+
+### 4. Local App Preview / Backend Mode (Optional)
+```bash
+# Run local dev server (uses /api/* routes + MongoDB if configured)
 npm run dev
 
-# Production
+# Production server build + start
 npm run build
 npm start
 ```
 
+---
 
-**Live:** `http://localhost:3001`
+## Project Structure
 
-## 📱 **Mobile Screenshots**
-```
-├── 📱 Login (OTP)
-├── 📝 Register  
-├── 👤 Profile Edit + Image
-├── 📊 Personal Dashboard
-├── 👨‍👩‍👧‍👦 Family Dashboard  
-└── 🎨 Navbar w/ Name + Logo
-```
-
-## 🛠 **Tech Stack**
-```
-Frontend: Next.js 14 + React 18
-CSS: TailwindCSS 3.4 + Gradients
-State: localStorage + Hooks
-Images: Native File API
-Routing: Next.js Router
-Icons: Native Emojis
-Responsive: Mobile-First
-```
-
-## 🎨 **Custom Components**
-```
-components/
-├── Navbar.js           👤 Profile name/logo
-├── HabitCard.js        📊 Streak/consistency cards
-├── Profile.js          📸 Image upload + form
-├── ReminderPopup.js    ⏰ Notifications
-├── HabitSuggestion.js  💡 Smart suggestions
-└── DemoData.js         📈 Sample habits
-```
-
-## 📂 **Project Structure**
-```
-pages/
-├── index.js         📱 Login/Register
-├── dashboard.js     👤 Personal habits
-├── family.js        👨‍👩‍👧‍👦 Family habits
-└── profile.js       👤 Edit profile
-
-components/
-├── Navbar.js        🧭 Navigation w/ name
-└── (other components)
-
-"web data/"
-└── screenshots      📸 Demo images
+```text
+habit-tracker/
+├── android/                  # Native Android Capacitor project
+├── ios/                      # Native iOS Capacitor project
+├── capacitor.config.json     # Capacitor appId, appName, webDir ("out")
+├── scripts/
+│   └── build-mobile.js       # Static export build + Capacitor sync helper
+├── pages/
+│   ├── index.js              # Login / Register / OTP / Demo entry
+│   ├── dashboard.js          # Personal habits dashboard
+│   ├── family.js             # Family habits dashboard
+│   ├── profile.js            # User profile & stats
+│   ├── personal.js           # Standalone personal habits view
+│   └── api/                  # Optional Next.js API routes (server mode)
+├── components/
+│   ├── Navbar.js             # Top app bar + mobile bottom tab bar
+│   ├── HabitCard.js          # Habit card with streaks, 7-day dots & edit
+│   ├── HabitSuggestion.js    # Autocomplete habit suggestions
+│   ├── ReminderPopup.js      # In-app habit reminder card
+│   └── ToastContext.js       # Toast notifications
+├── lib/
+│   ├── api.js                # Unified client (localEngine vs API server)
+│   ├── localEngine.js        # Offline-first on-device storage engine
+│   ├── utils.js              # Streak, consistency, and date helpers
+│   └── validation.js         # Zod schemas & habit categories
+└── public/
+    ├── manifest.json         # PWA manifest
+    ├── sw.js                 # Offline service worker
+    └── icons/                # App icons (180, 192, 512)
 ```
 
-## 🌍 **Environment Variables**
+---
 
-Create `.env.local`:
-```
+## Environment Variables (Optional Backend Mode)
+
+Create `.env.local` only if connecting to MongoDB or a remote API server:
+
+```env
 MONGODB_URI=mongodb://localhost:27017/habittracker
-# or MongoDB Atlas: mongodb+srv://user:pass@cluster.mongodb.net/habittracker
+# Optional remote API base URL for mobile builds:
+# NEXT_PUBLIC_API_URL=https://your-api.example.com
 ```
 
-## 🔧 **Customization**
+---
 
-### **Add Profile Image**
-```js
-localStorage.setItem('profileImage', 'data:image/jpeg;base64,...')
-localStorage.setItem('name', 'John Doe')
-localStorage.setItem('phone', '+1 234 567 8900')
-```
+## License
 
-### **New Habit Categories**
-Edit `DemoData.js`:
-```js
-{ name: 'Custom Habit', streak: 5, consistency: 85 }
-```
-
-## 📱 **Mobile Testing**
-```
-Chrome DevTools → Toggle Device Toolbar
-iPhone 12 → Perfect fit
-Touch-friendly buttons
-Swipe gestures supported
-```
-
-## 🎯 **Future Features**
-```
-[ ] Full user authentication (JWT backend)
-[ ] Family habit sharing & invites
-[ ] Advanced streak analytics charts
-[ ] PWA with offline support
-[ ] Push notifications
-[ ] Dark mode toggle
-[ ] Export progress reports
-```
-
-## 🙌 **Demo Flow**
-```
-1. Login → Dashboard
-2. Profile → Edit + Image → Save
-3. Navbar shows "John's Habits"
-4. Personal ↔ Family switch
-5. Add/Edit/Delete habits
-6. Image persists on refresh
-```
-
-## 📄 **License**
-MIT - Free to use/modify
-
-**Made with ❤️ using Next.js + TailwindCSS**
-
+MIT
