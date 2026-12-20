@@ -17,10 +17,11 @@ A mobile habit tracking app for **Android** and **iOS** (`com.sahilyadav.habittr
 
 ## Features
 
-- **Personal & Family Habits**: Track daily streaks, consistency %, and 7-day completion dots separately for personal and family routines.
-- **Offline-First Storage**: All habits, completions, and profile details persist locally on-device (`lib/localEngine.js`), with optional remote backend sync via `NEXT_PUBLIC_API_URL`.
-- **Mobile Navigation & UX**: Bottom tab bar (`Personal`, `Family`, `Profile`), safe-area insets, dark/light mode, habit suggestions, search/filters, and reminder popups.
-- **Quick Auth**: Instant Demo Mode, Email/Password sign-in, and 6-digit OTP verification.
+- **Progress Hero & 7-Day Streak Strip**: Circular daily progress ring, streak & consistency summary, and interactive 7-day completion strip (`M–S`) on every habit card.
+- **Personal & Family Dashboards**: Quick-add bar with expandable category, reminder time, and family member options, plus search, category, and status filters.
+- **Offline-First On-Device Storage**: Habits, check-ins, and profile settings persist locally (`lib/localEngine.js`), with optional remote backend sync via `NEXT_PUBLIC_API_URL`.
+- **Native Mobile UX**: Bottom tab navigation (`Personal`, `Family`, `Profile`), safe-area insets, custom SVG icon set (`components/AppIcons.js`), dark/light appearance toggle, demo data reset, and custom Android launcher icons & splash screens.
+- **Quick Auth**: Segmented Sign In / Create Account switcher, Instant Demo Mode, Email/Password sign-in, and 6-digit OTP verification.
 
 ## Build & Install
 
@@ -74,7 +75,7 @@ habit-tracker/
 ├── scripts/
 │   └── build-mobile.js    # Builds mobile bundle & syncs Capacitor
 ├── pages/                 # App screens (index, dashboard, family, profile)
-├── components/            # Navbar, HabitCard, HabitSuggestion, ReminderPopup, Toast
+├── components/            # AppIcons, Navbar, HabitCard, HabitSuggestion, ReminderPopup, ToastContext
 ├── lib/                   # localEngine.js, api.js, utils.js, validation.js
 └── app data/              # Mobile app screenshots
 ```
