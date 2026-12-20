@@ -13,6 +13,10 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@capacitor/android": "^6.2.4",
+    "@capacitor/cli": "^6.2.4",
+    "@capacitor/core": "^6.2.4",
+    "@capacitor/ios": "^6.2.4",
     "autoprefixer": "^10.4.20",
     "bcryptjs": "^2.4.3",
     "framer-motion": "^12.38.0",
