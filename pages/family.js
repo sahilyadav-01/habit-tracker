@@ -290,12 +290,12 @@ export default function FamilyDashboard() {
           {/* Compact Sort & Search Strip */}
           <div className="space-y-2.5">
             <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5">
+              <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5 min-w-0 flex-1">
                 {['streak', 'consistency', 'members', 'name'].map((option) => (
                   <button
                     key={option}
                     onClick={() => setSortBy(option)}
-                    className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all whitespace-nowrap capitalize ${
+                    className={`px-3 py-1.5 rounded-full text-xs font-bold transition-all whitespace-nowrap capitalize ${
                       sortBy === option
                         ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-900 shadow-sm'
                         : 'bg-white/90 dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200/80 dark:border-slate-800'

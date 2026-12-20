@@ -50,10 +50,10 @@ export default function HabitSuggestion({ onSelect, value = '', onChange = () =>
       <input
         onFocus={() => setShowSuggestions(true)}
         onBlur={() => setTimeout(() => setShowSuggestions(false), 150)}
-        placeholder="New habit (e.g. Morning walk)..."
+        placeholder="Add a new habit..."
         value={query}
         onChange={handleInputChange}
-        className="w-full p-3.5 sm:p-4 border-2 border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-gray-900 dark:text-white rounded-2xl focus:ring-4 focus:ring-blue-200 dark:focus:ring-blue-900/50 focus:border-blue-400 focus:outline-none transition-all font-medium text-base shadow-inner placeholder:text-gray-400 dark:placeholder:text-gray-500"
+        className="w-full px-3.5 py-3 sm:p-4 border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white rounded-2xl focus:ring-4 focus:ring-emerald-200/60 dark:focus:ring-emerald-900/40 focus:border-emerald-400 focus:outline-none transition-all font-medium text-sm sm:text-base placeholder:text-slate-400 dark:placeholder:text-slate-500"
         onKeyDown={(e) => {
           if (e.key === 'Enter' && query.trim() && onSelect) {
             e.preventDefault()
