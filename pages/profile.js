@@ -186,8 +186,9 @@ export default function Profile() {
                     </div>
                   )}
                   {editMode && (
-                    <div className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity text-white text-xs font-bold">
-                      Change Photo
+                    <div className="absolute inset-0 bg-black/45 flex flex-col items-center justify-center opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity text-white text-xs font-bold gap-0.5">
+                      <span className="text-base">📷</span>
+                      <span>Change Photo</span>
                     </div>
                   )}
                 </div>
@@ -227,7 +228,17 @@ export default function Profile() {
                     💾 Save Changes
                   </button>
                   <button
-                    onClick={() => setEditMode(false)}
+                    onClick={() => {
+                      setFormData({
+                        name: user.name,
+                        dob: user.dob,
+                        age: user.age,
+                        height: user.height,
+                        weight: user.weight,
+                        profileImage: localStorage.getItem('profileImage') || '',
+                      })
+                      setEditMode(false)
+                    }}
                     className="bg-gray-500 hover:bg-gray-600 text-white px-5 py-2.5 rounded-xl font-semibold shadow-md transition-all"
                   >
                     Cancel

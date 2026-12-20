@@ -147,7 +147,7 @@ export default function HabitCard({ habit, onComplete, onDelete, onEdit }) {
               className="w-full p-2.5 border-2 border-blue-400 rounded-xl focus:border-blue-500 focus:outline-none text-base font-bold bg-blue-50 dark:bg-slate-700 dark:text-white"
               autoFocus
             />
-            <div className="flex gap-2">
+            <div className="flex flex-col sm:flex-row gap-2">
               <select
                 value={editCategory}
                 onChange={(e) => setEditCategory(e.target.value)}
@@ -161,7 +161,7 @@ export default function HabitCard({ habit, onComplete, onDelete, onEdit }) {
                 type="time"
                 value={editReminder}
                 onChange={(e) => setEditReminder(e.target.value)}
-                className="p-2 text-xs font-medium rounded-lg border border-gray-300 dark:border-slate-600 bg-white dark:bg-slate-700 dark:text-white"
+                className="w-full sm:w-auto p-2 text-xs font-medium rounded-lg border border-gray-300 dark:border-slate-600 bg-white dark:bg-slate-700 dark:text-white"
                 title="Reminder time"
               />
             </div>

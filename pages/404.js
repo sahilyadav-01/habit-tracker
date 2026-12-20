@@ -7,8 +7,8 @@ export default function Custom404() {
   }, [])
 
   return (
-    <div className="min-h-screen glass-premium flex items-center justify-center p-8 bg-gradient-to-br from-gray-900 to-purple-900/50">
-      <div className="text-center max-w-md mx-auto glass-premium p-12 rounded-3xl shadow-premium border-premium">
+    <div className="min-h-[100dvh] flex items-center justify-center p-6 bg-gradient-to-br from-slate-900 via-indigo-950 to-purple-950">
+      <div className="text-center max-w-md mx-auto bg-slate-900/80 backdrop-blur-xl p-10 rounded-3xl shadow-2xl border border-amber-400/30">
         <div className="text-8xl mb-8 premium-glow">🔍</div>
         <h1 className="text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 to-orange-500 mb-4">
           Page Not Found

@@ -191,19 +191,19 @@ export default function FamilyDashboard() {
                   onSelect={handleAddHabit}
                 />
               </div>
-              <div className="flex flex-wrap sm:flex-nowrap gap-3">
+              <div className="grid grid-cols-1 sm:flex sm:flex-nowrap gap-3">
                 <input
                   type="text"
                   value={membersInput}
                   onChange={(e) => setMembersInput(e.target.value)}
                   placeholder="Members (e.g. Mom, Dad, Sahil)"
-                  className="px-4 py-3.5 rounded-2xl border-2 border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-gray-800 dark:text-white text-sm font-medium min-w-[180px]"
+                  className="w-full sm:w-auto px-4 py-3.5 rounded-2xl border-2 border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-gray-800 dark:text-white text-sm font-medium sm:min-w-[180px]"
                   title="Comma-separated family member names"
                 />
                 <select
                   value={newCategory}
                   onChange={(e) => setNewCategory(e.target.value)}
-                  className="px-4 py-3.5 rounded-2xl border-2 border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-gray-800 dark:text-white font-semibold text-sm"
+                  className="w-full sm:w-auto px-4 py-3.5 rounded-2xl border-2 border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-gray-800 dark:text-white font-semibold text-sm"
                 >
                   {HABIT_CATEGORIES.map((cat) => (
                     <option key={cat} value={cat}>{cat}</option>
@@ -212,7 +212,7 @@ export default function FamilyDashboard() {
                 <button
                   onClick={() => handleAddHabit()}
                   disabled={!newHabit.trim()}
-                  className="bg-gradient-to-r from-rose-500 to-pink-600 hover:from-rose-600 hover:to-pink-700 disabled:from-gray-400 disabled:to-gray-500 text-white font-bold py-3.5 px-6 rounded-2xl shadow-lg transition-all disabled:cursor-not-allowed text-base whitespace-nowrap"
+                  className="w-full sm:w-auto bg-gradient-to-r from-rose-500 to-pink-600 hover:from-rose-600 hover:to-pink-700 disabled:from-gray-400 disabled:to-gray-500 text-white font-bold py-3.5 px-6 rounded-2xl shadow-lg transition-all disabled:cursor-not-allowed text-base whitespace-nowrap"
                 >
                   👨‍👩‍👧‍👦 Add Family Habit
                 </button>

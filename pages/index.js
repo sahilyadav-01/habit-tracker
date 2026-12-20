@@ -142,17 +142,17 @@ export default function Home() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-blue-50 to-purple-50 dark:from-slate-950 dark:via-slate-900 dark:to-indigo-950 flex items-center justify-center p-4 sm:p-6 transition-colors">
-      <div className="w-full max-w-md space-y-6">
+    <div className="min-h-[100dvh] safe-top safe-bottom bg-gradient-to-br from-indigo-50 via-blue-50 to-purple-50 dark:from-slate-950 dark:via-slate-900 dark:to-indigo-950 flex items-center justify-center p-4 sm:p-6 transition-colors">
+      <div className="w-full max-w-md space-y-5">
         {/* Header */}
         <div className="text-center">
-          <div className="mx-auto w-20 h-20 bg-gradient-to-r from-indigo-500 to-purple-600 rounded-3xl flex items-center justify-center mb-4 shadow-2xl">
-            <span className="text-3xl font-black text-white">HT</span>
+          <div className="mx-auto w-16 h-16 sm:w-20 sm:h-20 bg-gradient-to-br from-indigo-600 to-purple-600 rounded-3xl flex items-center justify-center mb-3 shadow-xl">
+            <img src="/icons/icon-192.png" alt="Habit Tracker Pro" className="w-full h-full rounded-3xl object-cover" />
           </div>
           <h1 className="text-3xl sm:text-4xl font-black bg-gradient-to-r from-gray-900 to-gray-600 dark:from-white dark:to-gray-300 bg-clip-text text-transparent">
             Habit Tracker Pro
           </h1>
-          <p className="text-sm sm:text-base text-gray-600 dark:text-gray-400 mt-1.5">
+          <p className="text-sm sm:text-base text-gray-600 dark:text-gray-400 mt-1">
             Personal &amp; Family Habit Monitor
           </p>
         </div>
@@ -184,13 +184,10 @@ export default function Home() {
           </button>
 
           {/* Divider */}
-          <div className="relative">
-            <div className="absolute inset-0 flex items-center">
-              <div className="w-full border-t border-gray-200 dark:border-slate-700" />
-            </div>
-            <div className="relative flex justify-center text-xs uppercase">
-              <span className="px-3 bg-white dark:bg-slate-900 text-gray-500 dark:text-gray-400">or use email</span>
-            </div>
+          <div className="flex items-center gap-3 text-xs uppercase text-gray-500 dark:text-gray-400">
+            <div className="flex-1 border-t border-gray-200 dark:border-slate-700" />
+            <span>or use email</span>
+            <div className="flex-1 border-t border-gray-200 dark:border-slate-700" />
           </div>
 
           {otpStep === 'email' && (

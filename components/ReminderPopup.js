@@ -46,7 +46,7 @@ export default function ReminderPopup({ habits = [], onDismiss, theme = 'persona
 
   return (
     <div
-      className={`fixed top-20 right-5 backdrop-blur-xl ${currentTheme.bg} border-2 ${currentTheme.border} text-gray-900 dark:text-white p-5 rounded-3xl shadow-2xl ${currentTheme.shadow} max-w-sm w-80 z-40 transition-all duration-300`}
+      className={`fixed top-20 left-4 right-4 sm:left-auto sm:right-5 sm:w-80 backdrop-blur-xl ${currentTheme.bg} border-2 ${currentTheme.border} text-gray-900 dark:text-white p-5 rounded-3xl shadow-2xl ${currentTheme.shadow} z-40 transition-all duration-300`}
     >
       <div className="flex flex-col gap-3.5">
         <div className="flex items-center gap-3">

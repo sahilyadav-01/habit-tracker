@@ -197,11 +197,11 @@ export default function PersonalDashboard() {
                   onSelect={handleAddHabit}
                 />
               </div>
-              <div className="flex flex-wrap sm:flex-nowrap gap-3">
+              <div className="grid grid-cols-2 sm:flex sm:flex-nowrap gap-3">
                 <select
                   value={newCategory}
                   onChange={(e) => setNewCategory(e.target.value)}
-                  className="px-4 py-3.5 rounded-2xl border-2 border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-gray-800 dark:text-white font-semibold text-sm"
+                  className="w-full sm:w-auto px-4 py-3.5 rounded-2xl border-2 border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-gray-800 dark:text-white font-semibold text-sm"
                   aria-label="Habit category"
                 >
                   {HABIT_CATEGORIES.map((cat) => (
@@ -212,7 +212,7 @@ export default function PersonalDashboard() {
                   type="time"
                   value={newReminder}
                   onChange={(e) => setNewReminder(e.target.value)}
-                  className="px-3 py-3.5 rounded-2xl border-2 border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-gray-800 dark:text-white font-semibold text-sm"
+                  className="w-full sm:w-auto px-3 py-3.5 rounded-2xl border-2 border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-gray-800 dark:text-white font-semibold text-sm"
                   title="Optional daily reminder time"
                   aria-label="Reminder time"
                 />
@@ -221,7 +221,7 @@ export default function PersonalDashboard() {
                   whileTap={{ scale: 0.98 }}
                   onClick={() => handleAddHabit()}
                   disabled={!newHabit.trim()}
-                  className="bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 disabled:from-gray-400 disabled:to-gray-500 text-white font-bold py-3.5 px-7 rounded-2xl shadow-lg transition-all disabled:cursor-not-allowed text-base flex items-center justify-center gap-2 whitespace-nowrap"
+                  className="col-span-2 w-full sm:w-auto bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 disabled:from-gray-400 disabled:to-gray-500 text-white font-bold py-3.5 px-7 rounded-2xl shadow-lg transition-all disabled:cursor-not-allowed text-base flex items-center justify-center gap-2 whitespace-nowrap"
                 >
                   🙌 Add Habit
                 </motion.button>
