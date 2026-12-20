@@ -248,21 +248,21 @@ export default function Profile() {
             </div>
 
             {!editMode ? (
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
-                <div className="bg-emerald-50 dark:bg-emerald-950/50 p-6 rounded-2xl border border-emerald-200 dark:border-emerald-800/60 text-center">
-                  <div className="text-3xl mb-2">📊</div>
-                  <h3 className="text-3xl font-black text-emerald-700 dark:text-emerald-300">{user.totalHabits}</h3>
-                  <p className="text-emerald-600 dark:text-emerald-400 font-semibold text-sm">Total Habits</p>
+              <div className="grid grid-cols-3 gap-2.5 sm:gap-4 mb-8">
+                <div className="bg-emerald-50 dark:bg-emerald-950/50 p-3.5 sm:p-6 rounded-2xl border border-emerald-200 dark:border-emerald-800/60 text-center">
+                  <div className="text-2xl sm:text-3xl mb-1 sm:mb-2">📊</div>
+                  <h3 className="text-2xl sm:text-3xl font-black text-emerald-700 dark:text-emerald-300">{user.totalHabits}</h3>
+                  <p className="text-emerald-600 dark:text-emerald-400 font-semibold text-xs sm:text-sm">Total Habits</p>
                 </div>
-                <div className="bg-orange-50 dark:bg-orange-950/50 p-6 rounded-2xl border border-orange-200 dark:border-orange-800/60 text-center">
-                  <div className="text-3xl mb-2">🔥</div>
-                  <h3 className="text-3xl font-black text-orange-700 dark:text-orange-300">{user.longestStreak}</h3>
-                  <p className="text-orange-600 dark:text-orange-400 font-semibold text-sm">Longest Streak</p>
+                <div className="bg-orange-50 dark:bg-orange-950/50 p-3.5 sm:p-6 rounded-2xl border border-orange-200 dark:border-orange-800/60 text-center">
+                  <div className="text-2xl sm:text-3xl mb-1 sm:mb-2">🔥</div>
+                  <h3 className="text-2xl sm:text-3xl font-black text-orange-700 dark:text-orange-300">{user.longestStreak}</h3>
+                  <p className="text-orange-600 dark:text-orange-400 font-semibold text-xs sm:text-sm">Best Streak</p>
                 </div>
-                <div className="bg-blue-50 dark:bg-blue-950/50 p-6 rounded-2xl border border-blue-200 dark:border-blue-800/60 text-center">
-                  <div className="text-3xl mb-2">📈</div>
-                  <h3 className="text-3xl font-black text-blue-700 dark:text-blue-300">{user.avgConsistency}%</h3>
-                  <p className="text-blue-600 dark:text-blue-400 font-semibold text-sm">Avg Consistency</p>
+                <div className="bg-blue-50 dark:bg-blue-950/50 p-3.5 sm:p-6 rounded-2xl border border-blue-200 dark:border-blue-800/60 text-center">
+                  <div className="text-2xl sm:text-3xl mb-1 sm:mb-2">📈</div>
+                  <h3 className="text-2xl sm:text-3xl font-black text-blue-700 dark:text-blue-300">{user.avgConsistency}%</h3>
+                  <p className="text-blue-600 dark:text-blue-400 font-semibold text-xs sm:text-sm">Consistency</p>
                 </div>
               </div>
             ) : (

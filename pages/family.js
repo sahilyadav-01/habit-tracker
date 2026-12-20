@@ -159,7 +159,7 @@ export default function FamilyDashboard() {
               </div>
             </div>
 
-            <div className="flex gap-3 flex-wrap">
+            <div className="grid grid-cols-2 sm:flex gap-2.5 sm:gap-3">
               <div className="bg-white/80 dark:bg-slate-900/80 px-4 py-2 rounded-xl border border-rose-200/60 dark:border-slate-800 text-center">
                 <div className="text-lg font-black text-rose-600 dark:text-rose-400">{familyStats.total}</div>
                 <div className="text-[11px] font-semibold text-gray-500 dark:text-gray-400">Habits</div>
