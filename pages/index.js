@@ -158,12 +158,46 @@ export default function Home() {
         </div>
 
         {/* Main Card */}
-        <div className="bg-white/85 dark:bg-slate-900/85 backdrop-blur-xl rounded-3xl shadow-2xl border border-white/60 dark:border-slate-800 p-6 sm:p-8 space-y-5">
+        <div className="bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl rounded-3xl shadow-2xl border border-slate-200/70 dark:border-slate-800 p-6 sm:p-7 space-y-5">
+          {/* Segmented Auth Mode Switch */}
+          <div className="grid grid-cols-2 p-1 rounded-2xl bg-slate-100 dark:bg-slate-800">
+            <button
+              type="button"
+              onClick={() => {
+                setIsLogin(true)
+                setError('')
+                setMessage('')
+              }}
+              className={`py-2 rounded-xl text-xs font-bold transition-all ${
+                isLogin
+                  ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm'
+                  : 'text-slate-500 dark:text-slate-400'
+              }`}
+            >
+              Sign In
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setIsLogin(false)
+                setError('')
+                setMessage('')
+              }}
+              className={`py-2 rounded-xl text-xs font-bold transition-all ${
+                !isLogin
+                  ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm'
+                  : 'text-slate-500 dark:text-slate-400'
+              }`}
+            >
+              Create Account
+            </button>
+          </div>
+
           <div>
-            <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-1">
+            <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mb-0.5">
               {isLogin ? 'Welcome back' : 'Create Account'}
             </h2>
-            <p className="text-sm text-gray-600 dark:text-gray-400">
+            <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
               {isLogin ? 'Sign in to track your daily streaks' : 'Start building better habits today'}
             </p>
           </div>
@@ -352,19 +386,6 @@ export default function Home() {
               </div>
             </form>
           )}
-
-          <div className="text-center pt-4 border-t border-gray-200 dark:border-slate-800">
-            <button
-              onClick={() => {
-                setIsLogin(!isLogin)
-                setError('')
-                setMessage('')
-              }}
-              className="text-indigo-600 dark:text-indigo-400 hover:underline font-semibold text-sm"
-            >
-              {isLogin ? 'Need an account? Create one' : 'Already have an account? Sign in'}
-            </button>
-          </div>
         </div>
       </div>
     </div>
